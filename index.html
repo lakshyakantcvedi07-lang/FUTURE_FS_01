@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lakshya Kant Chaturvedi — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased">
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function Portfolio() {
+      const [tab, setTab] = useState("education");
+      const [filter, setFilter] = useState("All");
+      const [sent, setSent] = useState(false);
+
+      const projects = [
+        {
+          title: "Portfolio Web App",
+          cat: "Web",
+          desc: "Responsive personal profile with interactive resume tabs and project showcase.",
+          stack: "HTML, Tailwind, React"
+        },
+        {
+          title: "C++ Practice Tracker",
+          cat: "DSA",
+          desc: "Foundational C++ problem set covering loops, arrays, recursion, and logic checks.",
+          stack: "C++"
+        },
+        {
+          title: "Cloud Basics Notes",
+          cat: "Cloud",
+          desc: "Summary guide for AWS Certified Cloud Practitioner (CLF-C02) concepts.",
+          stack: "AWS, Docs"
+        }
+      ];
+
+      const visibleProjects = filter === "All"
+        ? projects
+        : projects.filter((p) => p.cat === filter);
+
+      return (
+        <div className="min-h-screen bg-slate-950 text-slate-100">
+          <header className="sticky top-0 z-20 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+            <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+              <a href="#top" className="font-bold tracking-tight text-white">Lakshya.dev</a>
+              <nav className="flex gap-5 text-sm text-slate-300">
+                <a href="#about" className="hover:text-white">About</a>
+                <a href="#resume" className="hover:text-white">Resume</a>
+                <a href="#projects" className="hover:text-white">Projects</a>
+                <a href="#contact" className="hover:text-white">Contact</a>
+              </nav>
+            </div>
+          </header>
+
+          <main id="top" className="mx-auto max-w-5xl px-5 py-14 space-y-20">
+            <section id="about" className="space-y-4">
+              <p className="text-sm font-medium text-amber-400">B.Tech IT • KIET Deemed to be University</p>
+              <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+                Lakshya Kant Chaturvedi
+              </h1>
+              <p className="max-w-2xl text-slate-300 leading-relaxed">
+                Information Technology undergraduate building web interfaces, practicing foundational C++ &amp; DSA,
+                and exploring cloud &amp; drone/robotics systems.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <a href="#projects" className="rounded-lg bg-amber-400 px-4 py-2 text-sm font-semibold text-slate-950">
+                  View Projects
+                </a>
+                <a
+                  href="https://github.com/lakshyakantcvedi07-lang/lakshya-portfolio"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-slate-900"
+                >
+                  GitHub Repo
+                </a>
+              </div>
+            </section>
+
+            <section id="resume" className="space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-2xl font-bold text-white">Interactive Resume</h2>
+                <div className="flex gap-2">
+                  {["education", "skills", "certs"].map((item) => (
+                    <button
+                      key={item}
+                      onClick={() => setTab(item)}
+                      className={`rounded-md px-3 py-1.5 text-sm capitalize ${
+                        tab === item ? "bg-amber-400 text-slate-950 font-semibold" : "bg-slate-900 text-slate-300"
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+                {tab === "education" && (
+                  <div className="space-y-2">
+                    <h3 className="text-lg font-semibold text-white">B.Tech in Information Technology</h3>
+                    <p className="text-sm text-slate-400">KIET Deemed to be University • Coursework: DLD, C/C++, COA, DS</p>
+                  </div>
+                )}
+                {tab === "skills" && (
+                  <div className="grid gap-3 sm:grid-cols-3 text-sm">
+                    <div className="rounded-lg bg-slate-950 p-4 border border-slate-800">
+                      <p className="font-semibold text-white">Frontend</p>
+                      <p className="text-slate-400 mt-1">HTML5, CSS3, Tailwind, React</p>
+                    </div>
+                    <div className="rounded-lg bg-slate-950 p-4 border border-slate-800">
+                      <p className="font-semibold text-white">Programming</p>
+                      <p className="text-slate-400 mt-1">C, C++, Problem Solving</p>
+                    </div>
+                    <div className="rounded-lg bg-slate-950 p-4 border border-slate-800">
+                      <p className="font-semibold text-white">Tools &amp; Cloud</p>
+                      <p className="text-slate-400 mt-1">Git, GitHub, Vercel, AWS Basics</p>
+                    </div>
+                  </div>
+                )}
+                {tab === "certs" && (
+                  <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-300">
+                    <li>AWS Certified Cloud Practitioner (CLF-C02) training &amp; prep</li>
+                    <li>NASA ARSET Applied Remote Sensing Training</li>
+                    <li>Team Autodrag (Centre for Drone Technology, KIET) applicant</li>
+                  </ul>
+                )}
+              </div>
+            </section>
+
+            <section id="projects" className="space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-2xl font-bold text-white">Projects</h2>
+                <div className="flex gap-2">
+                  {["All", "Web", "DSA", "Cloud"].map((cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => setFilter(cat)}
+                      className={`rounded-md px-3 py-1.5 text-sm ${
+                        filter === cat ? "bg-amber-400 text-slate-950 font-semibold" : "bg-slate-900 text-slate-300"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-3">
+                {visibleProjects.map((p) => (
+                  <article key={p.title} className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-2">
+                    <span className="text-xs font-medium text-amber-400">{p.cat}</span>
+                    <h3 className="text-lg font-semibold text-white">{p.title}</h3>
+                    <p className="text-sm text-slate-400">{p.desc}</p>
+                    <p className="text-xs text-slate-500 pt-1">{p.stack}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section id="contact" className="space-y-4">
+              <h2 className="text-2xl font-bold text-white">Contact</h2>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setSent(true);
+                }}
+                className="grid gap-4 rounded-xl border border-slate-800 bg-slate-900/60 p-6 sm:grid-cols-2"
+              >
+                <input required placeholder="Your Name" className="rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm" />
+                <input required type="email" placeholder="Your Email" className="rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm" />
+                <textarea required rows="4" placeholder="Message..." className="rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm sm:col-span-2" />
+                <div className="sm:col-span-2 flex items-center gap-4">
+                  <button type="submit" className="rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-semibold text-slate-950">
+                    Send Message
+                  </button>
+                  {sent && <span className="text-sm text-emerald-400">Message logged (demo mode).</span>}
+                </div>
+              </form>
+            </section>
+          </main>
+
+          <footer className="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+            © 2026 Lakshya Kant Chaturvedi
+          </footer>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<Portfolio />);
+  </script>
+</body>
+</html>
